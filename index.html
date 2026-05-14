@@ -433,6 +433,139 @@ footer {
   transition:opacity 0.6s, transform 0.6s;
 }
 .reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ═══════════════════════════════════════
+   RESPONSIVE — TABLET (max 900px)
+═══════════════════════════════════════ */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 100px 6% 60px;
+    text-align: center;
+  }
+  .hero::before { display: none; }
+  .hero-content { order: 2; }
+  .hero-photo { order: 1; justify-content: center; margin-bottom: 2rem; }
+  .hero-bio { margin: 1.2rem auto 0; }
+  .hero-cta { justify-content: center; }
+  .hero-stats { justify-content: center; }
+  .photo-frame { width: 260px; height: 300px; }
+
+  .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE — MOBILE (max 640px)
+═══════════════════════════════════════ */
+@media (max-width: 640px) {
+
+  /* NAV */
+  nav { padding: 0 5%; }
+  .nav-links { display: none; }
+  .nav-logo { font-size: 1rem; }
+
+  /* Mobile hamburger menu */
+  .nav-menu-btn {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    background: none;
+    border: none;
+  }
+  .nav-menu-btn span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--navy);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 64px; left: 0; right: 0;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    z-index: 99;
+    flex-direction: column;
+    padding: 1rem 6%;
+    gap: 0;
+    box-shadow: 0 8px 24px rgba(20,29,40,0.1);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-size: 0.9rem; font-weight: 500;
+    color: var(--navy); text-decoration: none;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--border);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .mobile-menu a:last-child { border-bottom: none; }
+
+  /* HERO */
+  .hero {
+    padding: 90px 6% 50px;
+    min-height: auto;
+    gap: 2rem;
+  }
+  h1.hero-name { font-size: 2.2rem; }
+  .hero-title { font-size: 0.88rem; }
+  .hero-bio { font-size: 0.92rem; }
+  .hero-cta { flex-direction: column; align-items: center; gap: 0.7rem; }
+  .btn { width: 100%; justify-content: center; }
+  .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+  .stat-num { font-size: 1.6rem; }
+  .photo-frame {
+    width: 220px; height: 260px;
+  }
+  .photo-badge {
+    right: -10px; bottom: -10px;
+    padding: 10px 14px;
+  }
+  .photo-badge .bn { font-size: 1.2rem; }
+
+  /* SECTIONS */
+  section { padding: 60px 6%; }
+  .section-title { font-size: 1.8rem; margin-bottom: 2rem; }
+
+  /* ABOUT */
+  .about-cards { grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+  .about-card { padding: 1rem; }
+  .about-card .ac-num { font-size: 1.6rem; }
+
+  /* SKILLS */
+  .skills-wrap { grid-template-columns: 1fr; }
+
+  /* TIMELINE */
+  .timeline::before { left: 0; }
+  .tl-item { padding-left: 2rem; }
+  .tl-role { font-size: 1rem; }
+  .tl-ul li { font-size: 0.84rem; }
+
+  /* PROJECTS */
+  .proj-grid { grid-template-columns: 1fr; }
+
+  /* AWARDS */
+  .awards-grid { grid-template-columns: 1fr; }
+  .award-card { padding: 1rem; }
+
+  /* EDUCATION */
+  .edu-grid { grid-template-columns: 1fr; }
+  .cert-row { flex-direction: column; }
+
+  /* CONTACT */
+  .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .contact-link { padding: 0.9rem 1.1rem; }
+  .cl-val { font-size: 0.82rem; }
+
+  /* FOOTER */
+  footer { font-size: 0.75rem; padding: 1.5rem 6%; }
+}
+
 </style>
 </head>
 <body>
@@ -440,6 +573,7 @@ footer {
 <!-- NAV -->
 <nav id="nav">
   <a class="nav-logo" href="#"><span>R</span>ushab Thakur</a>
+  <button class="nav-menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#skills">Skills</a></li>
@@ -450,6 +584,15 @@ footer {
     <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#skills" onclick="closeMobile()">Skills</a>
+  <a href="#experience" onclick="closeMobile()">Experience</a>
+  <a href="#projects" onclick="closeMobile()">Projects</a>
+  <a href="#awards" onclick="closeMobile()">Awards</a>
+  <a href="#education" onclick="closeMobile()">Education</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
 
 <!-- HERO -->
 <section class="hero" id="home">
@@ -752,6 +895,22 @@ const skillObs = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.reveal, .tl-item, .proj-card').forEach(el => obs.observe(el));
 document.querySelectorAll('.skill-fill').forEach(el => skillObs.observe(el));
+
+// Mobile menu
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+menuBtn.addEventListener('click', () => {
+  mobileMenu.classList.toggle('open');
+});
+function closeMobile() {
+  mobileMenu.classList.remove('open');
+}
+// Close on outside click
+document.addEventListener('click', (e) => {
+  if (!menuBtn.contains(e.target) && !mobileMenu.contains(e.target)) {
+    mobileMenu.classList.remove('open');
+  }
+});
 </script>
 </body>
 </html>
